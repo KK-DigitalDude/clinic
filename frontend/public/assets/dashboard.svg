@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Arial,Helvetica,sans-serif">
+<rect width="800" height="500" fill="#f4f2ff"/>
+<rect width="170" height="500" fill="#0f1535"/>
+<circle cx="32" cy="34" r="12" fill="#8b5cf6"/><text x="52" y="39" fill="#fff" font-size="14" font-weight="700">Sample Clinic</text>
+<g font-size="12" fill="#b9bfe0"><rect x="14" y="76" width="142" height="32" rx="8" fill="#6d3df2"/><text x="30" y="96" fill="#fff">Dashboard</text>
+<text x="30" y="132">Appointments</text><text x="30" y="166">Patients</text><text x="30" y="200">Staff Attendance</text><text x="30" y="234">Visitors</text><text x="30" y="268">Settings</text></g>
+<text x="196" y="40" font-size="20" font-weight="700" fill="#0f1535">Dashboard</text>
+<rect x="640" y="20" width="140" height="28" rx="14" fill="#fff"/><text x="660" y="39" font-size="11" fill="#646b8a">Sample data only</text>
+<g>
+<rect x="196" y="64" width="140" height="78" rx="14" fill="#fff"/><text x="212" y="90" font-size="11" fill="#646b8a">Today's Appointments</text><text x="212" y="124" font-size="26" font-weight="700" fill="#6d3df2">24</text>
+<rect x="348" y="64" width="140" height="78" rx="14" fill="#fff"/><text x="364" y="90" font-size="11" fill="#646b8a">New Patients</text><text x="364" y="124" font-size="26" font-weight="700" fill="#0d9488">8</text>
+<rect x="500" y="64" width="140" height="78" rx="14" fill="#fff"/><text x="516" y="90" font-size="11" fill="#646b8a">Staff Present</text><text x="516" y="124" font-size="26" font-weight="700" fill="#f59e0b">6/7</text>
+<rect x="652" y="64" width="128" height="78" rx="14" fill="#fff"/><text x="668" y="90" font-size="11" fill="#646b8a">Visitors</text><text x="668" y="124" font-size="26" font-weight="700" fill="#ec4899">15</text>
+</g>
+<rect x="196" y="158" width="380" height="326" rx="16" fill="#fff"/>
+<text x="214" y="186" font-size="14" font-weight="700" fill="#0f1535">Appointment Requests</text>
+<g font-size="12" fill="#2b3050">
+<line x1="214" y1="200" x2="560" y2="200" stroke="#eceef6"/>
+<text x="214" y="226">Asha Raman</text><text x="340" y="226" fill="#646b8a">10:00 AM</text><rect x="470" y="212" width="78" height="20" rx="10" fill="#dcfce7"/><text x="484" y="226" font-size="11" fill="#15803d">Confirmed</text>
+<line x1="214" y1="242" x2="560" y2="242" stroke="#eceef6"/>
+<text x="214" y="268">Karthik S.</text><text x="340" y="268" fill="#646b8a">10:30 AM</text><rect x="470" y="254" width="78" height="20" rx="10" fill="#fef3c7"/><text x="488" y="268" font-size="11" fill="#b45309">Pending</text>
+<line x1="214" y1="284" x2="560" y2="284" stroke="#eceef6"/>
+<text x="214" y="310">Meena Devi</text><text x="340" y="310" fill="#646b8a">11:15 AM</text><rect x="470" y="296" width="78" height="20" rx="10" fill="#dcfce7"/><text x="484" y="310" font-size="11" fill="#15803d">Confirmed</text>
+<line x1="214" y1="326" x2="560" y2="326" stroke="#eceef6"/>
+<text x="214" y="352">Rahul Kumar</text><text x="340" y="352" fill="#646b8a">12:00 PM</text><rect x="470" y="338" width="78" height="20" rx="10" fill="#fef3c7"/><text x="488" y="352" font-size="11" fill="#b45309">Pending</text>
+<line x1="214" y1="368" x2="560" y2="368" stroke="#eceef6"/>
+<text x="214" y="394">Divya Lakshmi</text><text x="340" y="394" fill="#646b8a">12:30 PM</text><rect x="470" y="380" width="78" height="20" rx="10" fill="#e0e7ff"/><text x="484" y="394" font-size="11" fill="#4338ca">New</text>
+<line x1="214" y1="410" x2="560" y2="410" stroke="#eceef6"/>
+<text x="214" y="436">Suresh Babu</text><text x="340" y="436" fill="#646b8a">02:00 PM</text><rect x="470" y="422" width="78" height="20" rx="10" fill="#dcfce7"/><text x="484" y="436" font-size="11" fill="#15803d">Confirmed</text>
+</g>
+<rect x="590" y="158" width="190" height="326" rx="16" fill="#fff"/>
+<text x="606" y="186" font-size="14" font-weight="700" fill="#0f1535">This Week</text>
+<g fill="#c4b5fd"><rect x="614" y="380" width="18" height="40" rx="4"/><rect x="644" y="340" width="18" height="80" rx="4"/><rect x="674" y="300" width="18" height="120" rx="4" fill="#6d3df2"/><rect x="704" y="330" width="18" height="90" rx="4"/><rect x="734" y="270" width="18" height="150" rx="4" fill="#6d3df2"/></g>
+<g font-size="10" fill="#646b8a"><text x="614" y="438">Mon</text><text x="644" y="438">Tue</text><text x="674" y="438">Wed</text><text x="704" y="438">Thu</text><text x="734" y="438">Fri</text></g>
+</svg>

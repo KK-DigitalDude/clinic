@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340">
+<g fill="none" stroke="#c9b8ff" stroke-opacity=".13" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<!-- calendar -->
+<g transform="translate(24 28) scale(2)"><path d="M3 8a3 3 0 013-3h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3zM8 3v4M16 3v4M3 10h18"/></g>
+<!-- stethoscope -->
+<g transform="translate(190 20) scale(2.1)"><path d="M6 3v6a4 4 0 008 0V3M10 13v2a5 5 0 0010 0v-1M18 12a2 2 0 104 0 2 2 0 10-4 0"/></g>
+<!-- plus in circle -->
+<g transform="translate(272 128)"><circle cx="0" cy="0" r="24"/><path d="M0 -11v22M-11 0h22"/></g>
+<!-- heartbeat -->
+<path d="M70 170 h30 l10 -22 l16 44 l14 -60 l12 38 h34"/>
+<!-- bone -->
+<g transform="translate(206 196) scale(2)"><path d="M8 7a2.500 2.500 0 10-4 2 2.500 2.500 0 003 3l6 6a2.500 2.500 0 003 4 2.500 2.500 0 004-2 2.500 2.500 0 00-3-3l-6-6A2.500 2.500 0 008 7z"/></g>
+<!-- clipboard -->
+<g transform="translate(120 254) scale(2)"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></g>
+<!-- pill -->
+<g transform="translate(290 262) rotate(-35)"><rect x="-26" y="-11" width="52" height="22" rx="11"/><path d="M0 -11v22"/></g>
+<!-- small plus marks -->
+<path d="M150 112v14M143 119h14M312 40v12M306 46h12M60 100v12M54 106h12M256 316v12M250 322h12"/>
+</g>
+</svg>

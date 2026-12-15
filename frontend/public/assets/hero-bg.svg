@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd1ff"/><stop offset="1" stop-color="#e0f5ee"/></linearGradient>
+<pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#5b2be0" opacity=".16"/></pattern>
+</defs>
+<rect width="1400" height="800" fill="#faf8f4"/>
+<rect width="1400" height="800" fill="url(#d)"/>
+<circle cx="1050" cy="400" r="330" fill="url(#g)" opacity=".75"/>
+<circle cx="1050" cy="400" r="250" fill="none" stroke="#5b2be0" stroke-opacity=".25" stroke-dasharray="3 9" stroke-width="2"/>
+<!-- ECG line -->
+<path d="M880 640 H960 l24 -46 l34 120 l34 -170 l30 96 h90 l22 -34 l22 34 H1400" fill="none" stroke="#5b2be0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+<!-- medical cross -->
+<g transform="translate(1300 90) scale(.8)"><rect x="-26" y="-70" width="52" height="140" rx="14" fill="#10a37f" opacity=".85"/><rect x="-70" y="-26" width="140" height="52" rx="14" fill="#10a37f" opacity=".85"/></g>
+<!-- calendar card -->
+<g transform="translate(930 110) rotate(-6)">
+<rect width="250" height="210" rx="22" fill="#fff" stroke="#e6e2ec" stroke-width="2"/>
+<rect width="250" height="56" rx="22" fill="#5b2be0"/><rect y="30" width="250" height="26" fill="#5b2be0"/>
+<rect x="46" y="-14" width="10" height="34" rx="5" fill="#0c1030"/><rect x="194" y="-14" width="10" height="34" rx="5" fill="#0c1030"/>
+<g fill="#e9e4f5"><rect x="22" y="80" width="38" height="30" rx="8"/><rect x="72" y="80" width="38" height="30" rx="8"/><rect x="122" y="80" width="38" height="30" rx="8"/><rect x="172" y="80" width="38" height="30" rx="8"/><rect x="22" y="126" width="38" height="30" rx="8"/><rect x="122" y="126" width="38" height="30" rx="8"/><rect x="172" y="126" width="38" height="30" rx="8"/></g>
+<rect x="72" y="126" width="38" height="30" rx="8" fill="#ffd95c"/>
+<path d="M82 141 l8 8 l14 -15" fill="none" stroke="#0c1030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="172" width="120" height="10" rx="5" fill="#e9e4f5"/>
+</g>
+<!-- stethoscope -->
+<g transform="translate(1010 500) scale(.8)" fill="none" stroke="#0c1030" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 0 v90 a70 70 0 0 0 140 0 v-90" opacity=".9"/><path d="M-14 -4 h28 M126 -4 h28"/>
+<path d="M70 160 v60 a60 60 0 0 0 120 0 v-40" stroke="#5b2be0"/><circle cx="190" cy="160" r="26" fill="#ffd95c" stroke="#0c1030"/>
+</g>
+<!-- patient profile card -->
+<g transform="translate(1160 330) rotate(5)">
+<rect width="230" height="150" rx="20" fill="#fff" stroke="#e6e2ec" stroke-width="2"/>
+<circle cx="52" cy="54" r="26" fill="#ddd1ff"/><circle cx="52" cy="48" r="10" fill="#5b2be0"/><path d="M34 74 a18 14 0 0 1 36 0" fill="#5b2be0"/>
+<rect x="92" y="38" width="100" height="10" rx="5" fill="#0c1030" opacity=".8"/><rect x="92" y="58" width="68" height="9" rx="4.5" fill="#e9e4f5"/>
+<rect x="24" y="100" width="182" height="9" rx="4.5" fill="#e9e4f5"/><rect x="24" y="120" width="120" height="9" rx="4.5" fill="#e9e4f5"/>
+</g>
+<!-- clipboard -->
+<g transform="translate(1215 600) rotate(8) scale(.75)">
+<rect width="150" height="190" rx="18" fill="#fff" stroke="#e6e2ec" stroke-width="2"/>
+<rect x="40" y="-12" width="70" height="28" rx="10" fill="#0c1030"/>
+<g fill="#10a37f"><circle cx="34" cy="62" r="9"/><circle cx="34" cy="100" r="9"/><circle cx="34" cy="138" r="9"/></g>
+<g fill="#e9e4f5"><rect x="58" y="57" width="70" height="10" rx="5"/><rect x="58" y="95" width="56" height="10" rx="5"/><rect x="58" y="133" width="66" height="10" rx="5"/></g>
+</g>
+<!-- plus marks -->
+<g stroke="#5b2be0" stroke-width="4" stroke-linecap="round" opacity=".4"><path d="M900 60v26M887 73h26"/><path d="M1320 560v22M1309 571h22"/><path d="M880 700v22M869 711h22"/><path d="M1270 700v18M1261 709h18"/></g>
+</svg>
