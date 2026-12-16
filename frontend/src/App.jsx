@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Icon, WaLink, WaIcon, DemoCta, Reveal } from "./components/Common";
 import VideoDemo from "./components/VideoDemo";
 import LeadForm from "./components/LeadForm";
+import { DemoModalProvider } from "./components/Modal";
 
 const TODAY = ["Appointments lost between calls, chats and walk-ins", "Reception phones that never stop ringing", "Patient files on paper, slow to find", "Staff attendance in a manual register", "Visitor and registration entries scattered", "A separate tool for every activity"];
 const WITH = ["Patients request appointments from your website", "Requests collected in one list for your staff", "Patient information organised in one place", "Staff accounts and check-ins managed digitally", "Visitor entries and registrations recorded", "One connected platform for the whole clinic"];
@@ -15,12 +16,12 @@ const FAQ = [
   ["Is the domain name included?", "No. Domain registration and renewal are charged separately. Your website is deployed on your clinic's own domain."],
   ["Can you build features specific to my clinic?", "Yes. We can develop additional features around your workflow, subject to technical feasibility. Custom development is not free: it is quoted separately before any work begins."],
   ["Is this a hospital ERP?", "No. It is designed for private clinics and specialty healthcare centres, from single-doctor clinics to multi-doctor practices."],
-  ["What happens after I request a demo?", "Our team contacts you to understand your clinic and arranges a personalised walkthrough of the software. You can also message us directly on WhatsApp."]
+  ["What happens after I request a demo?", "Once you submit the short form, WhatsApp opens with your details prefilled so you can message our team directly. We then get in touch to understand your clinic and arrange a personalised walkthrough of the software."]
 ];
 
 export default function App() {
   return (
-    <>
+    <DemoModalProvider>
       <header className="top" id="top">
         <div className="wrap nav">
           <a className="logo" href="https://digital-dude.com/" aria-label="Digital Dude home">
@@ -82,7 +83,10 @@ export default function App() {
           </div>
           <div className="wrap">
             <div className="sec-head split">
-              <div><h2 id="h-demo">See how your clinic can work smarter.</h2></div>
+              <div>
+                <h2 id="h-demo">See how your clinic can work smarter.</h2>
+                <p className="watch"><span aria-hidden="true">▼</span> Watch the video below</p>
+              </div>
             </div>
             <div className="video-box">
               <VideoDemo />
@@ -231,8 +235,8 @@ export default function App() {
           <div className="wrap">
             <div className="sec-head"><h2 id="h-how">From enquiry to a working clinic platform.</h2></div>
             <ol className="steps-l">
-              <li><b>1</b><h3>Tell us about your clinic</h3><p>Share your clinic type and what you need using the short form or WhatsApp.</p></li>
-              <li><b>2</b><h3>See a personalised demo</h3><p>Our team walks you through the software and discusses your requirements.</p></li>
+              <li><b>1</b><h3>Tell us about your clinic</h3><p>Fill in the short form with your name, mobile number, clinic and city. WhatsApp opens with your details ready to send.</p></li>
+              <li><b>2</b><h3>See a personalised demo</h3><p>Our team walks you through the software and discusses what your clinic needs, including any customisation.</p></li>
               <li><b>3</b><h3>We set it up for you</h3><p>Website, branding and initial configuration, with setup assistance from our team.</p></li>
             </ol>
           </div>
@@ -276,6 +280,6 @@ export default function App() {
         <WaLink source="mobile-bar" className="btn btn-wa-solid" aria-label="Chat on WhatsApp"><WaIcon />WhatsApp</WaLink>
       </div>
       <WaLink source="floating" className="fab" aria-label="Chat with Digital Dude on WhatsApp"><WaIcon /></WaLink>
-    </>
+    </DemoModalProvider>
   );
 }

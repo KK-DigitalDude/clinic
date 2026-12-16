@@ -56,10 +56,10 @@ app.post("/api/leads", rateLimit({ windowMs: 10 * 60 * 1000, limit: 10, standard
   if (!d.name) errors.name = "required";
   if (!d.clinic) errors.clinic = "required";
   if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = "invalid";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) errors.email = "invalid";
+  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) errors.email = "invalid";
   if (!d.city) errors.city = "required";
-  if (!CLINIC_TYPES.includes(d.clinicType)) errors.clinicType = "invalid";
-  if (!DOCTORS.includes(d.doctors)) errors.doctors = "invalid";
+  if (d.clinicType && !CLINIC_TYPES.includes(d.clinicType)) errors.clinicType = "invalid";
+  if (d.doctors && !DOCTORS.includes(d.doctors)) errors.doctors = "invalid";
   if (Object.keys(errors).length) return res.status(400).json({ ok: false, errors });
   try {
     const lead = await Lead.create({ ...d, phone, userAgent: str(req.get("user-agent"), 300), ip: req.ip });

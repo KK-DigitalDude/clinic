@@ -290,3 +290,24 @@ footer b{color:#fff}
 
 /* optional real photo behind the demo section: drop public/assets/demo-bg.jpg */
 .photo{position:absolute;inset:0;background:center/cover no-repeat;opacity:.3;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent)}
+
+/* watch label */
+.demo .sec-head.split p.watch{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font:800 1.1rem var(--body);color:#0c1030;background:#fff;border:0;padding:12px 24px;border-radius:99px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);max-width:none;justify-self:auto}
+.demo .sec-head.split p.watch span{font-size:.8rem;color:#5b2be0;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+
+/* booking popup */
+.modal-back{position:fixed;inset:0;z-index:100;background:rgba(8,11,34,.66);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,4vh,48px) 14px;overflow-y:auto;animation:fade .2s ease-out}
+.modal{position:relative;width:min(520px,100%);margin:auto;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+.modal .form-card{box-shadow:0 40px 90px -20px rgba(0,0,0,.6)}
+.modal-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 1.6rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.modal-x:hover{background:var(--lav)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+
+/* demo heading: centred, one line on tablet/desktop, balanced wrap on phones */
+.demo .sec-head.split{display:block;text-align:center}
+.demo .sec-head.split h2{max-width:none;margin-inline:auto;font-size:clamp(1.45rem,4.3vw,3.1rem);text-wrap:balance}
+.demo .sec-head.split p.watch{margin-inline:auto}
+@media(min-width:600px){.demo .sec-head.split h2{white-space:nowrap}}
+@media(max-width:380px){.demo .sec-head.split p.watch{font-size:1rem;padding:10px 18px}}

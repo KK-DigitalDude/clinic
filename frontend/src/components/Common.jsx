@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { WA_URL, track } from "../utils";
+import { useDemoModal } from "./Modal";
 
 const PATHS = {
   globe: "M3 12a9 9 0 1018 0 9 9 0 10-18 0M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
@@ -50,10 +51,15 @@ export function WaLink({ source, className = "btn btn-wa", children, ...rest }) 
   );
 }
 
-/* Demo CTA: scrolls to the booking form and fires DemoRequest */
+/* Demo CTA: opens the booking popup and fires DemoRequest */
 export function DemoCta({ children, className = "btn btn-primary", href = "#book" }) {
+  const openDemo = useDemoModal();
   return (
-    <a className={className} href={href} onClick={() => track("DemoRequest", { source: String(children) }, true)}>
+    <a
+      className={className}
+      href={href}
+      onClick={(e) => { e.preventDefault(); track("DemoRequest", { source: String(children) }, true); openDemo(); }}
+    >
       {children}
     </a>
   );

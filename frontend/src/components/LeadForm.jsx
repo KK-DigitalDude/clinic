@@ -3,58 +3,41 @@ import { CONFIG } from "../config";
 import { WA_URL, waWithText, track } from "../utils";
 import { WaIcon } from "./Common";
 
-const CLINIC_TYPES = ["General Clinic", "Physiotherapy Centre", "Orthopaedic / Spine Clinic", "Dental Clinic", "Multispeciality Clinic", "Other"];
-const DOCTORS = ["1 Doctor", "2–5 Doctors", "6–10 Doctors", "More than 10 Doctors"];
-const FEATURES = ["Clinic Website", "Online Appointments", "Patient Management", "Staff Attendance", "Visitor Registration", "Additional Custom Features", "Complete Clinic Management"];
-const EMPTY = { name: "", clinic: "", phone: "", city: "", email: "", clinicType: "", doctors: "", message: "", website: "" };
-const STEP1 = ["name", "phone", "clinic", "city"];
-const STEP2 = ["email", "clinicType", "doctors"];
+const EMPTY = { name: "", phone: "", clinic: "", city: "", website: "" };
+const REQUIRED = ["name", "phone", "clinic", "city"];
 
-function check(f, keys) {
+function check(f) {
   const e = {};
-  keys.forEach((k) => { if (!f[k].trim()) e[k] = "Required"; });
-  if (keys.includes("email") && !e.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = "Enter a valid email";
-  if (keys.includes("phone") && !e.phone && !/^[6-9]\d{9}$/.test(f.phone.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, ""))) e.phone = "Enter a valid 10-digit mobile number";
+  REQUIRED.forEach((k) => { if (!f[k].trim()) e[k] = "Required"; });
+  if (!e.phone && !/^[6-9]\d{9}$/.test(f.phone.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, ""))) e.phone = "Enter a valid 10-digit mobile number";
   return e;
 }
 
-/* Two-step lead form: contact details first (short, low friction), clinic requirements second. */
+/* Single-step lead form: name, mobile, clinic, city. */
 export default function LeadForm({ id, dark = false }) {
-  const [step, setStep] = useState(1);
   const [f, setF] = useState(EMPTY);
-  const [features, setFeatures] = useState([]);
   const [err, setErr] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | ok | fail
   const [waAfter, setWaAfter] = useState("");
   const [failMsg, setFailMsg] = useState("");
 
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); if (err[k]) setErr({ ...err, [k]: "" }); };
-  const toggle = (x) => setFeatures(features.includes(x) ? features.filter((y) => y !== x) : [...features, x]);
   const fid = (k) => `${id}-${k}`;
-
-  function next() {
-    const er = check(f, STEP1);
-    setErr(er);
-    if (Object.keys(er).length) { document.getElementById(fid(STEP1.find((k) => er[k])))?.focus(); return; }
-    setStep(2);
-  }
 
   function submit(e) {
     e.preventDefault();
-    if (step === 1) return next();
     if (f.website) return; // honeypot
-    const er = check(f, STEP2);
+    const er = check(f);
     setErr(er);
-    if (Object.keys(er).length) { document.getElementById(fid(STEP2.find((k) => er[k])))?.focus(); return; }
+    if (Object.keys(er).length) { document.getElementById(fid(REQUIRED.find((k) => er[k])))?.focus(); return; }
 
-    const payload = JSON.stringify({ ...f, features: features.join(", "), page: location.href });
+    const payload = JSON.stringify({ ...f, page: location.href });
     const text = [
       "Hello Digital Dude! I came across your website and just submitted a demo request for your Clinic Management Software.",
       "",
-      `Name: ${f.name}`, `Clinic: ${f.clinic}`, `City: ${f.city}`, `Clinic type: ${f.clinicType}`, `Doctors: ${f.doctors}`,
-      features.length ? `Interested in: ${features.join(", ")}` : null,
+      `Name: ${f.name}`, `Clinic: ${f.clinic}`, `City: ${f.city}`,
       "", "Please arrange a personalised demo for my clinic."
-    ].filter((l) => l !== null).join("\n");
+    ].join("\n");
     const link = waWithText(text);
     const send = () => fetch(CONFIG.apiUrl, {
       method: "POST",
@@ -63,7 +46,7 @@ export default function LeadForm({ id, dark = false }) {
       keepalive: true // survives the page navigating away to WhatsApp
     });
 
-    track("Lead", { content_name: "Clinic Management Demo", clinic_type: f.clinicType });
+    track("Lead", { content_name: "Clinic Management Demo" });
 
     if (link) {
       // Fast path: go to WhatsApp immediately; the lead is saved in the background.
@@ -106,61 +89,24 @@ export default function LeadForm({ id, dark = false }) {
       <div className="err" aria-live="polite">{err[k]}</div>
     </div>
   );
-  const select = (k, label, opts) => (
-    <div className="fld">
-      <label htmlFor={fid(k)}>{label}</label>
-      <select id={fid(k)} value={f[k]} onChange={set(k)} className={err[k] ? "invalid" : ""} aria-invalid={!!err[k]}>
-        <option value="">Select…</option>
-        {opts.map((o) => <option key={o}>{o}</option>)}
-      </select>
-      <div className="err" aria-live="polite">{err[k]}</div>
-    </div>
-  );
 
   return (
     <form className={`form-card${dark ? " on-dark" : ""}`} onSubmit={submit} noValidate>
       <div className="form-head">
         <h3>Book your personalised demo</h3>
-        <p>Takes about a minute. No obligation.</p>
-        <div className="steps" aria-label={`Step ${step} of 2`}>
-          <span className="on" /><span className={step === 2 ? "on" : ""} /><em>Step {step} of 2</em>
-        </div>
+        <p>Takes under a minute. No obligation.</p>
       </div>
 
-      {step === 1 && (
-        <div className="fields two">
-          {field("name", "Your name", { autoComplete: "name", placeholder: "Dr. / Mr. / Ms." })}
-          {field("phone", "Mobile number", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "10-digit number" })}
-          {field("clinic", "Clinic name", { autoComplete: "organization" })}
-          {field("city", "City", { autoComplete: "address-level2", placeholder: "e.g. Chennai" })}
-          <button className="btn btn-primary btn-block" type="submit">Continue <span aria-hidden="true">→</span></button>
-        </div>
-      )}
-
-      {step === 2 && (
-        <div className="fields">
-          {field("email", "Email address", { type: "email", autoComplete: "email" })}
-          {select("clinicType", "Clinic type", CLINIC_TYPES)}
-          {select("doctors", "Number of doctors", DOCTORS)}
-          <fieldset>
-            <legend>What are you looking for? <small>(optional)</small></legend>
-            <div className="chips">
-              {FEATURES.map((x) => (
-                <label key={x}><input type="checkbox" checked={features.includes(x)} onChange={() => toggle(x)} /><span>{x}</span></label>
-              ))}
-            </div>
-          </fieldset>
-          <div className="fld">
-            <label htmlFor={fid("message")}>Anything specific? <small>(optional)</small></label>
-            <textarea id={fid("message")} value={f.message} onChange={set("message")} rows={3} />
-          </div>
-          <div className="hp" aria-hidden="true"><label>Leave blank<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label></div>
-          <button className="btn btn-primary btn-block" type="submit" disabled={state === "sending"}>
-            {state === "sending" ? "Sending…" : "Request My Demo"}
-          </button>
-          <button type="button" className="back" onClick={() => setStep(1)}>← Back</button>
-        </div>
-      )}
+      <div className="fields two">
+        {field("name", "Your name", { autoComplete: "name" })}
+        {field("phone", "Mobile number", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "10-digit number" })}
+        {field("clinic", "Clinic name", { autoComplete: "organization" })}
+        {field("city", "City", { autoComplete: "address-level2", placeholder: "e.g. Chennai" })}
+        <div className="hp" aria-hidden="true"><label>Leave blank<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label></div>
+        <button className="btn btn-primary btn-block" type="submit" disabled={state === "sending"}>
+          {state === "sending" ? "Sending…" : "Request My Demo"}
+        </button>
+      </div>
 
       <div role="status" aria-live="polite">
         {state === "fail" && (
