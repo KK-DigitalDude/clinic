@@ -54,6 +54,7 @@ h3{font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo img{height:38px;width:auto}
 .logo{min-width:44px;min-height:38px;display:block}
+.logo-text{display:block;font:800 1.2rem var(--disp);color:var(--ink);line-height:38px;white-space:nowrap}
 .nav-links{display:none;gap:30px;font-weight:600;font-size:.95rem}
 .nav-links a{text-decoration:none;color:var(--ink2)}.nav-links a:hover{color:var(--purple)}
 .nav-cta{display:flex;gap:10px;align-items:center}

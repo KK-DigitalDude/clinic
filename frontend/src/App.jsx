@@ -25,8 +25,7 @@ export default function App() {
       <header className="top" id="top">
         <div className="wrap nav">
           <a className="logo" href="https://digital-dude.com/" aria-label="Digital Dude home">
-            {/* Official logo: frontend/public/assets/digital-dude-logo.png */}
-            <img src="./assets/digital-dude-logo.png" alt="Digital Dude" height="38" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <span className="logo-text">Digital Dude</span>
           </a>
           <nav className="nav-links" aria-label="Page sections">
             <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Home</a><a href="#demo">Demo</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
@@ -41,7 +40,7 @@ export default function App() {
       <main>
         {/* ============ HERO ============ */}
         <section className="hero" aria-labelledby="h-hero">
-          <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: "url(./assets/hero-photo.jpg), url(./assets/hero-bg.svg)" }} />
+          <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: "url(./assets/hero-bg.svg)" }} />
           <div className="wrap hero-grid">
             <div className="hero-copy">
                             <h1 id="h-hero">Run your clinic <span className="mark">smarter.</span> Your&nbsp;way.</h1>
@@ -76,7 +75,6 @@ export default function App() {
         {/* ============ DEMO ============ */}
         <section className="demo" id="demo" aria-labelledby="h-demo">
           <div className="demo-bg" aria-hidden="true">
-            <div className="photo" style={{ backgroundImage: "url(./assets/demo-bg.jpg)" }} />
             <div className="pattern" style={{ backgroundImage: "url(./assets/clinic-pattern.svg)" }} />
             <div className="spot" />
             <svg viewBox="0 0 1400 200" preserveAspectRatio="none"><path d="M0 120 H420 l22 -40 l30 100 l30 -140 l26 80 h80 l20 -30 l20 30 H1400" /></svg>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clinic-digital-dude.vercel.app/sitemap.xml
