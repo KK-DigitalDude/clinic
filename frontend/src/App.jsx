@@ -16,6 +16,7 @@ const FAQ = [
   ["Is the domain name included?", "No. Domain registration and renewal are charged separately. Your website is deployed on your clinic's own domain."],
   ["Can you build features specific to my clinic?", "Yes. We can develop additional features around your workflow, subject to technical feasibility. Custom development is not free: it is quoted separately before any work begins."],
   ["Is this a hospital ERP?", "No. It is designed for private clinics and specialty healthcare centres, from single-doctor clinics to multi-doctor practices."],
+  ["Is this clinic management software for dental and physiotherapy clinics?", "Yes. It is designed for general clinics, physiotherapy centres, orthopaedic and spine clinics, dental clinics, multispeciality clinics and other specialty healthcare centres. Any workflow that needs more than the standard features can be quoted separately."],
   ["What happens after I request a demo?", "Once you submit the short form, WhatsApp opens with your details prefilled so you can message our team directly. We then get in touch to understand your clinic and arrange a personalised walkthrough of the software."]
 ];
 
@@ -44,7 +45,7 @@ export default function App() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
                             <h1 id="h-hero">Run your clinic <span className="mark">smarter.</span> Your&nbsp;way.</h1>
-              <p className="lead">Appointments, patient information, staff operations and your clinic website — managed through one platform, customised to how your clinic works.</p>
+              <p className="lead">Clinic management software that brings appointments, patient information, staff operations and your clinic website into one customised platform.</p>
               <div className="price-line">
                 <div><small>Starting setup price</small><b>₹12,000 <span>+ GST</span></b></div>
                 <div className="sep" />
@@ -127,7 +128,7 @@ export default function App() {
                   <h3>One connected system</h3>
                   <p>Website, appointment requests, patients, staff and visitors — managed together instead of in separate tools.</p>
                 </div>
-                <figure><img src="./assets/dashboard.svg" alt="Sample dashboard of the clinic management platform" width="800" height="500" loading="lazy" /><figcaption>Illustrative sample data</figcaption></figure>
+                <figure><img src="./assets/clinic-management-dashboard.svg" alt="Sample dashboard of the clinic management platform" width="800" height="500" loading="lazy" /><figcaption>Illustrative sample data</figcaption></figure>
               </Reveal>
 
               <Reveal className="tile t-web">
@@ -221,7 +222,7 @@ export default function App() {
         {/* ============ AUDIENCE ============ */}
         <section className="who" aria-labelledby="h-who">
           <div className="wrap">
-            <div className="sec-head"><h2 id="h-who">Built for private clinics and specialty centres.</h2></div>
+            <div className="sec-head"><h2 id="h-who">Clinic management software for private clinics and specialty centres.</h2></div>
             <ul className="chips-lg">
               {AUDIENCE.map(([i, t]) => <li key={t}><Icon n={i} />{t}</li>)}
             </ul>
