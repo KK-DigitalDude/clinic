@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { CONFIG } from "../config";
 import { WA_URL, waWithText, track } from "../utils";
 import { WaIcon } from "./Common";
 
@@ -17,7 +16,7 @@ function check(f) {
 export default function LeadForm({ id, dark = false }) {
   const [f, setF] = useState(EMPTY);
   const [err, setErr] = useState({});
-  const [state, setState] = useState("idle"); // idle | sending | ok | fail
+  const [state, setState] = useState("idle"); // idle | ok | fail
   const [waAfter, setWaAfter] = useState("");
   const [failMsg, setFailMsg] = useState("");
 
@@ -31,7 +30,6 @@ export default function LeadForm({ id, dark = false }) {
     setErr(er);
     if (Object.keys(er).length) { document.getElementById(fid(REQUIRED.find((k) => er[k])))?.focus(); return; }
 
-    const payload = JSON.stringify({ ...f, page: location.href });
     const text = [
       "Hello Digital Dude! I came across your website and just submitted a demo request for your Clinic Management Software.",
       "",
@@ -39,34 +37,19 @@ export default function LeadForm({ id, dark = false }) {
       "", "Please arrange a personalised demo for my clinic."
     ].join("\n");
     const link = waWithText(text);
-    const send = () => fetch(CONFIG.apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: payload,
-      keepalive: true // survives the page navigating away to WhatsApp
-    });
-
     track("Lead", { content_name: "Clinic Management Demo" });
 
-    if (link) {
-      // Fast path: go to WhatsApp immediately; the lead is saved in the background.
-      // Opened synchronously inside the click so browsers don't block it.
-      send().catch((err) => console.error("Lead save failed:", err));
-      setWaAfter(link);
-      setState("ok");
-      if (!window.open(link, "_blank")) window.location.href = link;
+    if (!link) {
+      // WhatsApp number not configured (src/config.js): nowhere to send the enquiry.
+      setFailMsg("The enquiry service is not configured yet.");
+      setState("fail");
       return;
     }
 
-    // No WhatsApp number configured: wait for the save and confirm on the page.
-    setState("sending");
-    send()
-      .then((r) => { if (!r.ok) throw new Error("Server responded " + r.status); setState("ok"); })
-      .catch((err) => {
-        console.error("Lead submit failed:", err);
-        setFailMsg(err instanceof TypeError ? "We couldn't reach the server." : "The server couldn't save your request.");
-        setState("fail");
-      });
+    // Opened synchronously inside the click so browsers don't block the new tab.
+    setWaAfter(link);
+    setState("ok");
+    if (!window.open(link, "_blank")) window.location.href = link;
   }
 
   if (state === "ok") {
@@ -74,7 +57,7 @@ export default function LeadForm({ id, dark = false }) {
       <div className={`form-card${dark ? " on-dark" : ""}`} role="status" aria-live="polite">
         <div className="done">
           <span className="done-ico" aria-hidden="true">✓</span>
-          <h3>Thank you — request received.</h3>
+          <h2>Thank you — request received.</h2>
           <p>{waAfter ? "WhatsApp should have opened with your details. If it didn't, tap the button below." : "Our team will contact you shortly to arrange your personalised demo."}</p>
           {waAfter && <a className="btn btn-wa btn-block" href={waAfter}><WaIcon />Open WhatsApp now</a>}
         </div>
@@ -93,7 +76,7 @@ export default function LeadForm({ id, dark = false }) {
   return (
     <form className={`form-card${dark ? " on-dark" : ""}`} onSubmit={submit} noValidate>
       <div className="form-head">
-        <h3>Book your personalised demo</h3>
+        <h2>Book your personalised demo</h2>
         <p>Takes under a minute. No obligation.</p>
       </div>
 
@@ -103,8 +86,8 @@ export default function LeadForm({ id, dark = false }) {
         {field("clinic", "Clinic name", { autoComplete: "organization" })}
         {field("city", "City", { autoComplete: "address-level2", placeholder: "e.g. Chennai" })}
         <div className="hp" aria-hidden="true"><label>Leave blank<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} /></label></div>
-        <button className="btn btn-primary btn-block" type="submit" disabled={state === "sending"}>
-          {state === "sending" ? "Sending…" : "Request My Demo"}
+        <button className="btn btn-primary btn-block" type="submit">
+          Request My Demo
         </button>
       </div>
 

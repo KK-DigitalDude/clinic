@@ -16,10 +16,6 @@ export const CONFIG = {
   },
   defaultVideoLang: "en",
 
-  // Lead API (Node + MongoDB backend in /backend).
-  // Dev: proxied to localhost:5000. Production: served from the same server, or set VITE_API_URL at build time.
-  apiUrl: import.meta.env.VITE_API_URL || "/api/leads",
-
   // Meta Pixel ID (digits). Leave empty to disable tracking.
   metaPixelId: ""
 };
