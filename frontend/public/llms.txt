@@ -1,0 +1,27 @@
+# Clinic Management Software by Digital Dude
+
+> Clinic management software for private clinics and specialty healthcare centres. It brings online appointment booking, patient profiles, staff attendance, visitor and registration tracking and a clinic website into one customisable platform. Developed by Digital Dude (LASQUARE DIGITAL SOLUTIONS PRIVATE LIMITED).
+
+The software is designed for general clinics, physiotherapy centres, orthopaedic and spine clinics, dental clinics, multispeciality clinics and other specialty healthcare centres. It is built around each clinic's workflow. Additional features are developed on request and quoted separately.
+
+## Product
+
+- [Homepage](https://clinic-digital-dude.vercel.app/): features, product demo videos (English and Tamil), pricing, FAQ and the demo request form
+- Online appointment booking: patients submit appointment requests from the clinic website, and staff manage them
+- Patient profiles: patient information kept in one digital platform
+- Staff attendance: staff accounts and check-ins, instead of relying only on paper registers
+- Visitor and registration tracking: visitor entries and registrations at reception
+- Clinic website: a professional website with the clinic's branding, services and doctor profiles, on the clinic's own domain
+- Custom development: additional patient fields, staff workflows, reports, modules or integrations, subject to technical feasibility and a separate quotation
+
+## Pricing
+
+- One-time setup: ₹12,000 + GST
+- Includes: clinic website setup and branding, standard clinic management platform, available standard features, initial configuration and setup assistance
+- Charged separately: domain registration and renewal, additional application features, custom modules and integrations, and any work outside the agreed standard scope
+
+## Contact
+
+- Request a personalised demo: [Homepage demo form](https://clinic-digital-dude.vercel.app/#book)
+- WhatsApp: https://wa.me/919787097006
+- Company website: https://digital-dude.com/

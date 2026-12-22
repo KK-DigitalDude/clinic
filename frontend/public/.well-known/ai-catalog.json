@@ -1,0 +1,20 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:clinic-digital-dude.vercel.app:clinic-management-software",
+      "displayName": "Clinic Management Software",
+      "type": "text/html",
+      "url": "https://clinic-digital-dude.vercel.app/",
+      "description": "Clinic management software by Digital Dude for online appointment booking, patient profiles, staff attendance, visitor tracking and clinic websites. One-time setup from ₹12,000 + GST.",
+      "representativeQueries": [
+        "clinic management software in India",
+        "online appointment booking software for clinics",
+        "patient management software for a small clinic",
+        "staff attendance software for a clinic",
+        "clinic website with appointment booking for doctors",
+        "clinic management software for dental and physiotherapy clinics"
+      ]
+    }
+  ]
+}
