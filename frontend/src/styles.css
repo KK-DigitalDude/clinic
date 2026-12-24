@@ -15,6 +15,7 @@ ul,ol{list-style:none;padding:0}
 section{padding:clamp(64px,9vw,120px) 0}
 h1,h2,h3{font-family:var(--disp);color:var(--ink);line-height:1.08;letter-spacing:-.025em}
 h1{font-size:clamp(2.5rem,7.2vw,4.6rem);font-weight:800}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.08}
 h2{font-size:clamp(1.9rem,4.6vw,3.1rem);font-weight:800;max-width:16ch}
 h3{font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
 .lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink2);max-width:52ch}

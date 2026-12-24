@@ -41,7 +41,7 @@ export default function VideoDemo() {
         ) : (
           <button
             type="button"
-            aria-label={`Play product demo in ${v.label}`}
+            aria-label={`Play the clinic management software demo video in ${v.label}`}
             style={thumbs[lang] ? { backgroundImage: `url(${thumbs[lang]})` } : undefined}
             onClick={() => setPlaying(true)}
           >

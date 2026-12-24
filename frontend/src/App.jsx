@@ -44,7 +44,7 @@ export default function App() {
           <div className="hero-bg" aria-hidden="true" style={{ backgroundImage: "url(./assets/hero-bg.svg)" }} />
           <div className="wrap hero-grid">
             <div className="hero-copy">
-                            <h1 id="h-hero">Run your clinic <span className="mark">smarter.</span> Your&nbsp;way.</h1>
+                            <h1 id="h-hero">Clinic management software to run your clinic <span className="mark">smarter.</span> Your&nbsp;way.</h1>
               <p className="lead">Clinic management software that brings appointments, patient information, staff operations and your clinic website into one customised platform.</p>
               <div className="price-line">
                 <div><small>Starting setup price</small><b>₹12,000 <span>+ GST</span></b></div>
@@ -128,7 +128,7 @@ export default function App() {
                   <h3>One connected system</h3>
                   <p>Website, appointment requests, patients, staff and visitors — managed together instead of in separate tools.</p>
                 </div>
-                <figure><img src="./assets/clinic-management-dashboard.svg" alt="Sample dashboard of the clinic management platform" width="800" height="500" loading="lazy" /><figcaption>Illustrative sample data</figcaption></figure>
+                <figure><img src="./assets/clinic-management-dashboard.svg" alt="Clinic management software dashboard showing today's appointments, new patients, staff attendance, visitor count and a list of appointment requests (sample data)" width="800" height="500" loading="lazy" /><figcaption>Illustrative sample data</figcaption></figure>
               </Reveal>
 
               <Reveal className="tile t-web">
